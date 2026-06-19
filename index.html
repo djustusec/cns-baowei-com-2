@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>宝威体育 · 知识库入口</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'PingFang SC', Roboto, system-ui, -apple-system, sans-serif;
+            background: #f4f9fc;
+            color: #1f3a3f;
+            line-height: 1.7;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            width: 100%;
+            flex: 1;
+        }
+
+        /* header */
+        .site-header {
+            margin-bottom: 3rem;
+            border-bottom: 2px solid #bdd9d0;
+            padding-bottom: 1.25rem;
+        }
+
+        .site-header h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: #0c4a5c;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .site-header h1 small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #4f7e89;
+            background: #e0f0ed;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-note {
+            background: #d8ece9;
+            border-radius: 20px;
+            padding: 1.6rem 2rem;
+            margin-bottom: 2.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.75rem 1.5rem;
+            box-shadow: 0 4px 10px rgba(0, 60, 70, 0.04);
+        }
+
+        .hero-note p {
+            font-size: 1.1rem;
+            color: #1b4a54;
+            margin: 0;
+        }
+
+        .hero-note .badge {
+            background: #2a7a78;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 0.15rem 0.9rem;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+            white-space: nowrap;
+        }
+
+        /* grid cards */
+        .grid-dir {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.8rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 600px) {
+            .grid-dir {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .grid-dir {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem 1.5rem;
+            box-shadow: 0 6px 20px rgba(0, 80, 90, 0.05);
+            border: 1px solid rgba(150, 200, 195, 0.3);
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0, 90, 100, 0.08);
+            border-color: #9cc7c0;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            color: #0f5966;
+            margin-bottom: 0.8rem;
+            border-left: 5px solid #2f9187;
+            padding-left: 1rem;
+        }
+
+        .card p, .card ul {
+            font-size: 0.95rem;
+            color: #2d5258;
+            margin-top: 0.2rem;
+            flex: 1;
+        }
+
+        .card ul {
+            list-style: none;
+            padding-left: 0.2rem;
+        }
+
+        .card li {
+            padding: 0.25rem 0;
+            display: flex;
+            gap: 0.6rem;
+            align-items: baseline;
+        }
+
+        .card li::before {
+            content: "▹";
+            color: #2f9187;
+            font-weight: bold;
+        }
+
+        .card .tag {
+            margin-top: 1.2rem;
+            font-size: 0.8rem;
+            color: #3d747a;
+            background: #e5f3f0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        /* description + hint area */
+        .info-zone {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin: 2.5rem 0 2.2rem;
+        }
+
+        @media (min-width: 680px) {
+            .info-zone {
+                flex-direction: row;
+            }
+        }
+
+        .desc-block {
+            background: #ffffffd9;
+            backdrop-filter: blur(2px);
+            border-radius: 28px;
+            padding: 2rem 2rem 2rem 2.2rem;
+            flex: 2.5;
+            border: 1px solid #cee2dd;
+            box-shadow: 0 2px 12px rgba(0, 50, 60, 0.02);
+        }
+
+        .desc-block h2 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: #0b4b58;
+            margin-bottom: 1rem;
+            letter-spacing: -0.3px;
+        }
+
+        .desc-block p {
+            margin-bottom: 1rem;
+        }
+
+        .desc-block a {
+            color: #1b7a7a;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed #6fa7a4;
+            transition: border 0.2s;
+        }
+
+        .desc-block a:hover {
+            border-bottom: 1px solid #1b7a7a;
+        }
+
+        .tip-block {
+            background: #dcece9;
+            border-radius: 28px;
+            padding: 1.8rem 1.8rem 2rem;
+            flex: 1.5;
+            border-left: 6px solid #2a9182;
+            align-self: stretch;
+        }
+
+        .tip-block h3 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #0c4f53;
+            margin-bottom: 1rem;
+        }
+
+        .tip-block p {
+            font-size: 0.95rem;
+            margin-bottom: 0.8rem;
+            color: #1a474d;
+        }
+
+        .tip-block .highlight {
+            background: #c1dfd8;
+            padding: 0.1rem 0.4rem;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        /* faq summary */
+        .faq-summary {
+            background: white;
+            border-radius: 28px;
+            padding: 1.8rem 2rem;
+            margin: 2.5rem 0 2rem;
+            border: 1px solid #cfe0db;
+            box-shadow: 0 2px 8px rgba(0, 60, 70, 0.02);
+        }
+
+        .faq-summary h3 {
+            font-size: 1.3rem;
+            color: #0f5c62;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid #e4efec;
+        }
+
+        .faq-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .faq-item strong {
+            display: inline-block;
+            color: #1d6768;
+            font-weight: 600;
+            margin-bottom: 0.1rem;
+        }
+
+        .faq-item p {
+            margin: 0.2rem 0 0 0;
+            color: #2d555b;
+        }
+
+        /* 相关资源 */
+        .related-links {
+            background: #edf6f4;
+            border-radius: 28px;
+            padding: 1.6rem 2rem;
+            margin: 1.2rem 0 2.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.8rem 1.6rem;
+        }
+
+        .related-links span {
+            font-weight: 500;
+            color: #124f57;
+            font-size: 0.95rem;
+        }
+
+        .related-links a {
+            color: #1e6b6b;
+            text-decoration: none;
+            background: white;
+            padding: 0.15rem 0.9rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            border: 1px solid #b7d1cb;
+            transition: all 0.2s;
+        }
+
+        .related-links a:hover {
+            background: #d0e8e2;
+            border-color: #2f8d81;
+        }
+
+        /* footer */
+        .site-footer {
+            margin-top: 3.5rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #4b7379;
+            border-top: 1px solid #cee0db;
+            padding-top: 2rem;
+        }
+
+        .site-footer a {
+            color: #1a736f;
+            text-decoration: none;
+        }
+
+        .site-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* utility */
+        .text-mute {
+            color: #46747a;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="site-header">
+            <h1>
+                ⚡ 宝威体育 
+                <small>知识库 · 索引</small>
+            </h1>
+            <div class="hero-note">
+                <p>面向体育资讯与可信参考的信息入口，内容聚焦于站点背景、功能分区与常见疑问。</p>
+                <span class="badge">· 说明向 ·</span>
+            </div>
+        </header>
+
+        <!-- 目录感网格卡片：知识库分区 -->
+        <section class="grid-dir">
+            <div class="card">
+                <h3>📋 关于</h3>
+                <p><a href="https://cns-baowei.com" style="color:#146b68; font-weight:500; text-decoration:underline; text-underline-offset:3px;">宝威体育</a> 是一处围绕体育内容聚合的站点，定位为资料型与信息索引，不直接提供赛事直播或投注服务。站内结构偏向于知识库组织方式，方便使用者查找背景说明与相关主题。</p>
+                <span class="tag">定位 · 聚合</span>
+            </div>
+            <div class="card">
+                <h3>🗂️ 内容分区</h3>
+                <ul>
+                    <li>运动项目基础资料</li>
+                    <li>规则演变与术语说明</li>
+                    <li>赛事体系与机构介绍</li>
+                    <li>常见数据与记录参考</li>
+                </ul>
+                <span class="tag">知识库 · 分类</span>
+            </div>
+            <div class="card">
+                <h3>🔍 查阅建议</h3>
+                <p>对于希望了解体育背景、赛事结构或特定运动项目的用户，可直接浏览分区文档。所有内容仅供学习参考，不构成专业建议或行为引导。</p>
+                <span class="tag">使用指引</span>
+            </div>
+        </section>
+
+        <!-- 说明区 + 提示区 两栏 -->
+        <div class="info-zone">
+            <div class="desc-block">
+                <h2>站点说明与可信背景</h2>
+                <p>
+                    本站（<a href="https://cns-baowei.com">宝威体育</a>）以信息整理与知识梳理为主要方向，收录内容来自公开体育资料与规则手册，并经过基础交叉核对。不包含实时比分、博彩引导或未经证实的传闻。
+                </p>
+                <p>
+                    在结构上，采用卡片式目录与分区索引，方便使用者按需查找运动规则、术语解释或赛事组织背景。内容会依据可靠来源不定期更新，但不对第三方转载或外部引用承担核实责任。
+                </p>
+                <p>
+                    如需引用站内资料，建议对照原始规则文件或官方体育机构发布的信息作为最终依据。
+                </p>
+            </div>
+            <div class="tip-block">
+                <h3>💡 提示区</h3>
+                <p>🔹 本页为知识库入口，所有链接指向站内说明页或相关参考章节。</p>
+                <p>🔹 网站不收集个人隐私数据，未设置用户注册或评论模块。</p>
+                <p>🔹 如使用移动设备浏览，卡片与文字均适配竖屏，<span class="highlight">间距与字号</span>已针对小屏优化。</p>
+                <p>🔹 若发现内容偏差或链接失效，可参考页面底部的联系方式提交反馈。</p>
+            </div>
+        </div>
+
+        <!-- FAQ 摘要区 -->
+        <div class="faq-summary">
+            <h3>❓ 常见疑问摘要</h3>
+            <div class="faq-item">
+                <strong>Q：宝威体育是否提供实时比赛数据？</strong>
+                <p>不提供。本站以静态知识条目为主，不设动态比分或即时资讯模块。</p>
+            </div>
+            <div class="faq-item">
+                <strong>Q：内容来源是否可靠？</strong>
+                <p>主要依据国际体育联合会官方规则手册、公开出版物及体育史资料，并标注参考来源（站内对应页面可见）。</p>
+            </div>
+            <div class="faq-item">
+                <strong>Q：移动端浏览体验如何？</strong>
+                <p>页面采用弹性网格布局，字体与卡片间距随屏幕尺寸自适应，在多数手机与平板设备上阅读舒适。</p>
+            </div>
+        </div>
+
+        <!-- 相关信息区 -->
+        <div class="related-links">
+            <span>📎 相关参考：</span>
+            <a href="#">运动规则简述</a>
+            <a href="#">术语对照表</a>
+            <a href="#">赛事组织手册</a>
+            <a href="#">数据记录索引</a>
+            <span class="text-mute">— 均指向站内知识页面</span>
+        </div>
+
+        <footer class="site-footer">
+            <p>本页为 <a href="https://cns-baowei.com">宝威体育</a> 的知识库入口介绍 · 信息仅供参考 · 内容版本 2025</p>
+            <p style="margin-top:0.6rem; opacity:0.6;">— 基于公开体育资料整理 —</p>
+        </footer>
+    </div>
+</body>
+</html>
